@@ -13,6 +13,8 @@ Usage:
     python neetcode_fetcher.py --list neetcode150 --lang java
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import sys

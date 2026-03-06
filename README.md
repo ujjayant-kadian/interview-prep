@@ -15,21 +15,44 @@ A structured workspace for practicing coding interviews, system design, and beha
 | [Behavioral](behavioral/) | `behavioral/` | STAR method, story bank, common questions |
 | [Tools](tools/) | `tools/` | Problem fetchers (LeetCode, NeetCode, GFG) |
 
-## Tools / Fetchers
+## Setup
 
 ```bash
-cd tools && pip install -r requirements.txt
+# Create and activate virtual environment
+python3 -m venv .venv
+source .venv/bin/activate   # macOS/Linux
+# .venv\Scripts\activate    # Windows
 
+# Install dependencies
+pip install -r tools/requirements.txt
+```
+
+## Tools / Fetchers
+
+Make sure the virtual environment is activated before running fetchers.
+
+```bash
 # Fetch a single LeetCode problem (creates solution file in the right folder)
 python tools/leetcode_fetcher.py two-sum
 python tools/leetcode_fetcher.py 1 --lang java
 
-# Batch-fetch NeetCode 150 or Blind 75 easy problems
+# Batch-fetch by LeetCode topic and difficulty (from the full LC database)
+python tools/leetcode_fetcher.py --topic array --difficulty hard --limit 50
+python tools/leetcode_fetcher.py --topic dynamic-programming --difficulty medium --limit 20
+python tools/leetcode_fetcher.py --topic tree --difficulty easy --dry-run
+python tools/leetcode_fetcher.py --list-topics           # show all available tags
+
+# Batch-fetch NeetCode 150 or Blind 75 problems (with optional filters)
 python tools/neetcode_fetcher.py --list blind75 --difficulty easy
+python tools/neetcode_fetcher.py --list neetcode150 --difficulty hard
+python tools/neetcode_fetcher.py --list neetcode150 --topic "Arrays & Hashing" --dry-run
 
 # Fetch GeeksForGeeks curated problem lists
 python tools/gfg_fetcher.py --topic arrays
+python tools/gfg_fetcher.py --list-topics
 ```
+
+Duplicates are handled automatically -- if a solution file already exists, it is skipped.
 
 ## File Naming Convention (LeetCode)
 
